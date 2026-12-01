@@ -1,5 +1,6 @@
+import structlog
+
 from app.events import create_offline_alert
-from app.logging_config import get_logger
 from app.models import (
 	DeviceCreate,
 	DeviceResponse,
@@ -10,7 +11,7 @@ from app.models import (
 )
 from app.repositories.contracts import DeviceRepository
 
-logger = get_logger(__name__)
+logger = structlog.get_logger()
 
 
 class DeviceAlreadyExistsError(Exception):
@@ -26,6 +27,8 @@ class DeviceService:
 		self._repository = repository
 
 	def register(self, device: DeviceCreate) -> DeviceResponse:
+		logger.info("device_registration_requested", device_id=device.device_id)
+		
 		if self._repository.get_device(device.device_id) is not None:
 			raise DeviceAlreadyExistsError(f"Device '{device.device_id}' already exists")
 
@@ -37,7 +40,7 @@ class DeviceService:
 			status=device.status,
 		)
 		result = self._repository.add_device(response)
-		logger.info(f"Device registered: device_id={device.device_id}")
+		logger.info("device_registered", device_id=device.device_id)
 		return result
 
 	def list(self) -> list[DeviceResponse]:
@@ -62,7 +65,6 @@ class DeviceService:
 	def get_device(self, device_id: str) -> DeviceResponse:
 		device = self._repository.get_device(device_id)
 		if device is None:
-			logger.warning(f"Unknown device requested: device_id={device_id}")
 			raise DeviceNotFoundError(f"Device '{device_id}' was not found")
 		return device
 
@@ -84,5 +86,7 @@ class DeviceService:
 
 		if device.status == "online" and status == "offline":
 			create_offline_alert(self._repository, device_id)
-
+			logger.info("offline_alert_created", device_id=device_id)
+		
+		logger.info("device_status_changed", device_id=device_id, new_status=status)
 		return updated_device
