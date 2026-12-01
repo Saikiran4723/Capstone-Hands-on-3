@@ -1,15 +1,17 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.repositories.device_repository import InMemoryDeviceRepository
+from app.db.database import engine
+from app.db.models import Base
 from app.routes.alerts import router as alerts_router
 from app.routes.devices import router as devices_router
 from app.routes.health import router as health_router
 from app.services.device_service import DeviceAlreadyExistsError, DeviceNotFoundError
 
 
+Base.metadata.create_all(bind=engine)
+
 app = FastAPI(title="Device API")
-app.state.device_repository = InMemoryDeviceRepository()
 
 
 @app.exception_handler(DeviceAlreadyExistsError)

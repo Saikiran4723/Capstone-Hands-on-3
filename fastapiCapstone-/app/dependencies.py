@@ -1,14 +1,17 @@
-from fastapi import Depends, Request
+from sqlalchemy.orm import Session
 
-from app.repositories.device_repository import InMemoryDeviceRepository
+from fastapi import Depends
+
+from app.db.database import get_session
+from app.repositories.sqlalchemy_device_repository import SQLAlchemyDeviceRepository
 from app.services.device_service import DeviceService
 
 
-def get_device_repository(request: Request) -> InMemoryDeviceRepository:
-	return request.app.state.device_repository
+def get_device_repository(session: Session = Depends(get_session)) -> SQLAlchemyDeviceRepository:
+	return SQLAlchemyDeviceRepository(session)
 
 
 def get_device_service(
-	repository: InMemoryDeviceRepository = Depends(get_device_repository),
+	repository: SQLAlchemyDeviceRepository = Depends(get_device_repository),
 ) -> DeviceService:
 	return DeviceService(repository)
