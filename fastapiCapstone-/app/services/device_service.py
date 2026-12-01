@@ -1,4 +1,5 @@
 from app.events import create_offline_alert
+from app.logging_config import get_logger
 from app.models import (
 	DeviceCreate,
 	DeviceResponse,
@@ -8,6 +9,8 @@ from app.models import (
 	StatusUpdate,
 )
 from app.repositories.contracts import DeviceRepository
+
+logger = get_logger(__name__)
 
 
 class DeviceAlreadyExistsError(Exception):
@@ -33,7 +36,9 @@ class DeviceService:
 			ip_address=device.ip_address,
 			status=device.status,
 		)
-		return self._repository.add_device(response)
+		result = self._repository.add_device(response)
+		logger.info(f"Device registered: device_id={device.device_id}")
+		return result
 
 	def list(self) -> list[DeviceResponse]:
 		return self._repository.list_devices()
@@ -57,6 +62,7 @@ class DeviceService:
 	def get_device(self, device_id: str) -> DeviceResponse:
 		device = self._repository.get_device(device_id)
 		if device is None:
+			logger.warning(f"Unknown device requested: device_id={device_id}")
 			raise DeviceNotFoundError(f"Device '{device_id}' was not found")
 		return device
 
