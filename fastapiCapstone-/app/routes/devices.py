@@ -1,10 +1,13 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Query, status, HTTPException
 
 from app.dependencies import get_device_service
-from app.models import DeviceCreate, DeviceResponse, DeviceSummary, StatusUpdate
+from app.models import DeviceCreate, DeviceResponse, DeviceSummary, StatusUpdate, DeviceType
 from app.services.device_service import DeviceService
 from app.services.probe import simulate_device_probe
 
+
+# Default page size for pagination
+DEFAULT_PAGE_SIZE = 10
 
 router = APIRouter(prefix="/devices", tags=["devices"])
 
@@ -24,9 +27,55 @@ def register_device(
 
 @router.get("", response_model=list[DeviceResponse])
 def list_devices(
+	status_filter: str | None = Query(None, alias="status"),
+	device_type: DeviceType | None = Query(None),
+	search: str | None = Query(None),
+	limit: int | None = Query(None),
+	offset: int = Query(0),
 	service: DeviceService = Depends(get_device_service),
 ) -> list[DeviceResponse]:
-	return service.list()
+	# Validate pagination parameters
+	if limit is not None and (limit <= 0 or limit > 100):
+		raise HTTPException(status_code=422, detail="Invalid limit: must be between 1 and 100")
+	if offset < 0:
+		raise HTTPException(status_code=422, detail="Invalid offset: must be non-negative")
+	
+	# Get all devices sorted by device_id
+	all_devices = service.list()
+	all_devices_sorted = sorted(all_devices, key=lambda d: d.device_id)
+	
+	# Apply filters
+	filtered = all_devices_sorted
+	
+	# Filter by status
+	if status_filter:
+		filtered = [d for d in filtered if d.status == status_filter]
+	
+	# Filter by device_type
+	if device_type:
+		filtered = [d for d in filtered if d.device_type == device_type]
+	
+	# Filter by search (case-insensitive search in device_id and name)
+	if search:
+		search_lower = search.lower()
+		filtered = [
+			d for d in filtered
+			if search_lower in d.device_id.lower() or search_lower in d.name.lower()
+		]
+	
+	# Apply pagination
+	if limit is None and offset > 0:
+		# If offset but no limit, use DEFAULT_PAGE_SIZE
+		limit = DEFAULT_PAGE_SIZE
+	
+	if limit is None:
+		# No pagination specified, return all matching devices
+		return filtered
+	
+	# Apply offset and limit
+	start = offset
+	end = offset + limit
+	return filtered[start:end]
 
 
 @router.get("/summary", response_model=DeviceSummary)
