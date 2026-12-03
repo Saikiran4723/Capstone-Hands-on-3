@@ -58,5 +58,41 @@ class AlertResponse(BaseModel):
 	timestamp: datetime
 
 
+class DeviceCountByTypeAndStatus(BaseModel):
+	device_type: DeviceType
+	status: DeviceStatus
+	count: int
+
+
+class RepeatedAlertDevice(BaseModel):
+	device_id: str
+	name: str
+	device_type: DeviceType
+	status: DeviceStatus
+	alert_count: int
+
+
+class LatestAlert(BaseModel):
+	alert_id: int
+	device_id: str
+	device_name: str
+	device_type: DeviceType
+	device_status: DeviceStatus
+	message: str
+	timestamp: str
+
+
+class AnalyticsResponse(BaseModel):
+	"""Complete analytics response with device and alert insights."""
+	total_devices: int
+	online_devices: int
+	offline_devices: int
+	total_alerts: int
+	device_counts_by_type_and_status: list[DeviceCountByTypeAndStatus]
+	alert_counts_per_device: list[dict]
+	repeated_alert_devices: list[RepeatedAlertDevice]
+	latest_alerts: list[LatestAlert]
+
+
 class HealthResponse(BaseModel):
 	status: Literal["ok"]

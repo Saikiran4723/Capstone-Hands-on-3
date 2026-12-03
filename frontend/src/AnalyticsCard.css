@@ -1,0 +1,299 @@
+.chart-container,
+.alert-analytics {
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.chart-container h3,
+.alert-analytics h3,
+.alert-analytics h4 {
+  margin-top: 0;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.alert-analytics h4 {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  margin-top: 20px;
+  border-bottom: 2px solid #0066cc;
+  padding-bottom: 8px;
+}
+
+/* Device Type Chart */
+.type-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.type-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.type-label {
+  min-width: 70px;
+  font-weight: 500;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.stacked-bar {
+  flex: 1;
+  display: flex;
+  height: 32px;
+  background-color: #e8e8e8;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.bar-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: opacity 0.2s;
+}
+
+.bar-segment.online {
+  background-color: #4caf50;
+  color: white;
+}
+
+.bar-segment.offline {
+  background-color: #f44336;
+  color: white;
+}
+
+.bar-segment:hover {
+  opacity: 0.85;
+}
+
+.bar-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.type-total {
+  min-width: 50px;
+  text-align: right;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Alert Analytics */
+.empty-state {
+  color: #999;
+  font-style: italic;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.alert-summary {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  margin-top: 16px;
+}
+
+.alert-stat {
+  flex: 1;
+  background: white;
+  padding: 16px;
+  border-radius: 6px;
+  border-left: 4px solid #0066cc;
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #0066cc;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Repeated Alerts Table */
+.repeated-alerts-section {
+  margin-top: 20px;
+}
+
+.repeated-alerts-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.repeated-alerts-table th {
+  background-color: #f0f0f0;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #ddd;
+  font-size: 0.9rem;
+}
+
+.repeated-alerts-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+.repeated-alerts-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+.alert-count {
+  font-weight: 600;
+  color: #d32f2f;
+  text-align: center;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-badge.online {
+  background-color: #c8e6c9;
+  color: #2e7d32;
+}
+
+.status-badge.offline {
+  background-color: #ffcdd2;
+  color: #c62828;
+}
+
+/* Latest Alerts */
+.latest-alerts-section {
+  margin-top: 20px;
+}
+
+.alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alert-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-left: 4px solid #ff9800;
+  border-radius: 4px;
+  padding: 12px;
+  transition: box-shadow 0.2s;
+}
+
+.alert-card:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.alert-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.alert-device {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.device-type-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  background-color: #e3f2fd;
+  color: #1565c0;
+}
+
+.device-type-badge.router {
+  background-color: #e1f5fe;
+  color: #01579b;
+}
+
+.device-type-badge.switch {
+  background-color: #f3e5f5;
+  color: #4a148c;
+}
+
+.device-type-badge.server {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+}
+
+.alert-message {
+  color: #555;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+
+.alert-time {
+  color: #999;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .chart-container,
+  .alert-analytics {
+    padding: 16px;
+  }
+
+  .alert-summary {
+    flex-direction: column;
+  }
+
+  .type-bar-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stacked-bar {
+    width: 100%;
+  }
+
+  .repeated-alerts-table {
+    font-size: 0.85rem;
+  }
+
+  .repeated-alerts-table th,
+  .repeated-alerts-table td {
+    padding: 8px;
+  }
+
+  .alert-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
